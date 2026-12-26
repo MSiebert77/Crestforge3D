@@ -57,7 +57,7 @@
   .trust svg { width: 18px; height: 18px; color: var(--orange); flex: none; }
 
   /* Abschnitte */
-  section.block { padding: 80px 0 0; }
+  section.block { padding: 80px 0 0; scroll-margin-top: 64px; }
   .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
   .head h2 { margin: 6px 0 0; font-size: clamp(26px, 3vw, 34px); letter-spacing: -.01em; line-height: 1.15; }
   .head p { margin: 0; color: var(--muted); max-width: 460px; }
@@ -75,6 +75,22 @@
   .card h3 { margin: 0; font-size: 19px; line-height: 1.3; letter-spacing: -.005em; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
   .card .btn { align-self: flex-start; margin-top: 4px; }
+
+
+  /* Bildergalerie in den Karten */
+  .gallery { border-bottom: 1px solid var(--line); background: #f0f2f5; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; aspect-ratio: 1; }
+  .track::-webkit-scrollbar { display: none; }
+  .track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; cursor: zoom-in; }
+  .thumbs { display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-top: 1px solid var(--line); }
+  .thumbs button { width: 52px; height: 52px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #f0f2f5; cursor: pointer; opacity: .65; transition: opacity .2s, border-color .2s; }
+  .thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+  .thumbs button:hover { opacity: 1; }
+  .thumbs button[aria-current="true"] { border-color: var(--blue); opacity: 1; }
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 900px); }
+  .lightbox::backdrop { background: rgba(10,16,30,.85); }
+  .lightbox img { width: 100%; height: auto; max-height: 88vh; object-fit: contain; border-radius: 12px; background: #fff; }
+  .lightbox button { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); font-size: 22px; line-height: 1; cursor: pointer; }
 
   /* Druckservice */
   .service { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
@@ -174,7 +190,7 @@
 
     <div class="grid">
       <article class="card">
-        <div class="media"><img src="hydronest.jpg" alt="HydroNest-Einsatz mit Rankhilfe auf einem schwarzen Maischefass, darin eine Tomatenpflanze" loading="lazy"></div>
+        <div class="gallery"><div class="track"><img src="hydronest.jpg" alt="HydroNest-Einsatz mit Rankhilfe auf einem schwarzen Maischefass, darin eine Tomatenpflanze" loading="lazy"><img src="hydronest-bewaesserung.jpg" alt="Bewässerungsring des HydroNest mit Austrittslöchern für die 360-Grad-Bewässerung" loading="lazy"><img src="hydronest-anschluss.jpg" alt="HydroNest-Einsatz mit 12-mm-Anschlussstutzen für einen Wasserschlauch" loading="lazy"><img src="hydronest-netztopf.jpg" alt="Netztopf des HydroNest von der Seite und von oben" loading="lazy"></div><div class="thumbs"><button type="button" aria-label="Bild 1 zeigen" aria-current="true"><img src="hydronest.jpg" alt=""></button><button type="button" aria-label="Bild 2 zeigen"><img src="hydronest-bewaesserung.jpg" alt=""></button><button type="button" aria-label="Bild 3 zeigen"><img src="hydronest-anschluss.jpg" alt=""></button><button type="button" aria-label="Bild 4 zeigen"><img src="hydronest-netztopf.jpg" alt=""></button></div></div>
         <div class="body">
           <ul class="tags"><li>30 / 50 l</li><li>1–4 Stäbe</li><li>Garten &amp; Balkon</li></ul>
           <h3>HydroNest – Hydroponik-Einsatz für Maischefässer</h3>
@@ -184,7 +200,7 @@
       </article>
 
       <article class="card">
-        <div class="media"><img src="dn40-adapter.jpg" alt="Weißer Y-Adapter mit zwei Schlauchanschlüssen für Waschmaschine und Trockner" loading="lazy"></div>
+        <div class="gallery"><div class="track"><img src="dn40-adapter.jpg" alt="DN40-Adapter für Waschmaschine und Trockner, weiß" loading="lazy"><img src="dn40-adapter-schwarz.jpg" alt="DN40-Adapter für Waschmaschine und Trockner, schwarz" loading="lazy"><img src="dn50-adapter.jpg" alt="DN50-Adapter für Waschmaschine und Trockner, weiß" loading="lazy"></div><div class="thumbs"><button type="button" aria-label="Bild 1 zeigen" aria-current="true"><img src="dn40-adapter.jpg" alt=""></button><button type="button" aria-label="Bild 2 zeigen"><img src="dn40-adapter-schwarz.jpg" alt=""></button><button type="button" aria-label="Bild 3 zeigen"><img src="dn50-adapter.jpg" alt=""></button></div></div>
         <div class="body">
           <ul class="tags"><li>DN40</li><li>DN50</li><li>Weiß</li><li>Schwarz</li></ul>
           <h3>Adapter für Waschmaschine &amp; Trockner</h3>
@@ -194,7 +210,7 @@
       </article>
 
       <article class="card">
-        <div class="media"><img src="fensterhaken.jpg" alt="Zwei Fensterhaken zum Einhängen über den Fensterflügel, einer weiß, einer schwarz" loading="lazy"></div>
+        <div class="gallery"><div class="track"><img src="fensterhaken-foto.jpg" alt="Schwarzer und weißer Fensterhaken eingehängt an einem weißen Fensterrahmen, Set mit 10 Stück" loading="lazy"><img src="fensterhaken-groessen.jpg" alt="Größentabelle: Fensterhaken passend für 17–19, 19–21 und 21–23 mm Flügelstärke" loading="lazy"><img src="fensterhaken-massiv.jpg" alt="Schnittbild: Fensterhaken massiv gedruckt mit 100 Prozent Füllung" loading="lazy"></div><div class="thumbs"><button type="button" aria-label="Bild 1 zeigen" aria-current="true"><img src="fensterhaken-foto.jpg" alt=""></button><button type="button" aria-label="Bild 2 zeigen"><img src="fensterhaken-groessen.jpg" alt=""></button><button type="button" aria-label="Bild 3 zeigen"><img src="fensterhaken-massiv.jpg" alt=""></button></div></div>
         <div class="body">
           <ul class="tags"><li>Weiß</li><li>Schwarz</li><li>3 Größen</li><li>10er-Set</li></ul>
           <h3>Fensterhaken zum Einhängen</h3>
@@ -274,5 +290,32 @@
   </div>
 </footer>
 
+
+<dialog class="lightbox" aria-label="Bild vergrößert"><img alt=""><button type="button" aria-label="Schließen">×</button></dialog>
+<script>
+  // Galerie: Vorschaubild antippen springt zum Bild, Wischen markiert das passende Vorschaubild.
+  document.querySelectorAll('.gallery').forEach(function (gallery) {
+    var track = gallery.querySelector('.track');
+    var buttons = gallery.querySelectorAll('.thumbs button');
+    buttons.forEach(function (button, index) {
+      button.addEventListener('click', function () { track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' }); });
+    });
+    track.addEventListener('scroll', function () {
+      var current = Math.round(track.scrollLeft / track.clientWidth);
+      buttons.forEach(function (button, index) { button.setAttribute('aria-current', index === current ? 'true' : 'false'); });
+    }, { passive: true });
+  });
+
+  // Großansicht beim Antippen des Bildes.
+  var box = document.querySelector('.lightbox');
+  document.querySelectorAll('.track img').forEach(function (image) {
+    image.addEventListener('click', function () {
+      box.querySelector('img').src = image.src;
+      box.querySelector('img').alt = image.alt;
+      box.showModal();
+    });
+  });
+  box.addEventListener('click', function () { box.close(); });
+</script>
 </body>
 </html>
